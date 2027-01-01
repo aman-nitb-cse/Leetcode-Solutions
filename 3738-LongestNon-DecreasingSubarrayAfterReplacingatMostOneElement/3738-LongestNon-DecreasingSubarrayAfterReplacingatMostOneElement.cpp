@@ -1,41 +1,24 @@
-// Last updated: 6/25/2026, 11:14:40 PM
-using ll = long long;
-
-    ll dp[20][2][2];
-
-    ll digitDP(string &s, int i, int tight, int started){
-
-        if(i == s.size()) return 1; // modify
-
-        auto &_dp = dp[i][tight][started];
-
-        if(_dp != -1) return _dp;
-
-        _dp = 0;
-
-        char limit = tight ? s[i] : '9';
-
-        for(char d = '0'; d <= limit; d++){
-
-            _dp += digitDP(
-                s,
-                i + 1,
-                tight && (d == limit),
-                started || d != '0'
-            );
-            
-        }
-
-        return _dp;
-    }
-
-    ll count(ll x){
-
-        if(x < 0) return 0;
-
-        string s = to_string(x);
-
-        memset(dp, -1, sizeof(dp));
-
-        return digitDP(s, 0, 1, 0);
-    }
+// Last updated: 1/1/2027, 9:19:03 AM
+1class Solution {
+2public:
+3    int longestSubarray(vector<int>& nums) {
+4        int n = nums.size();
+5        int ans = 1, pre = 0;
+6        int l = 0;
+7        while (l < n) {
+8            int r = l;
+9            while (r + 1 < n && nums[r] <= nums[r + 1]) {
+10                ++r;
+11            }
+12            int len = r - l + 1;
+13            ans = max(ans, min(n, len + 1));
+14            if (l > 0 && (pre == 1 || len == 1 || nums[l - 2] <= nums[l] ||
+15                          nums[l - 1] <= nums[l + 1])) {
+16                ans = max(ans, pre + len);
+17            }
+18            pre = len;
+19            l = r + 1;
+20        }
+21        return ans;
+22    }
+23};
